@@ -1,7 +1,7 @@
 pipeline {
     agent any
     environment {
-        IMAGE = 'eyakhemissi/tutorials-backend:1.0.0'
+        IMAGE = 'eyakhhh/tutorials-backend:1.0.0'
     }
     stages {
         stage('Git') {
