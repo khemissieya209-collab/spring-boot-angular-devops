@@ -3,7 +3,7 @@ services:
     image: mysql:8.0
     restart: unless-stopped
     environment:
-      - MYSQL_ROOT_PASSWORD=123456
+      - MYSQL_ROOT_PASSWORD=eyamohamedahmed
       - MYSQL_DATABASE=testdb
     ports:
       - "3306:3306"
@@ -21,10 +21,19 @@ services:
       SERVER_PORT: 8082
       SPRING_DATASOURCE_URL: jdbc:mysql://mysqldb:3306/testdb?useSSL=false&allowPublicKeyRetrieval=true
       SPRING_DATASOURCE_USERNAME: root
-      SPRING_DATASOURCE_PASSWORD: 123456
+      SPRING_DATASOURCE_PASSWORD: eyamohamedahmed
       SPRING_JPA_HIBERNATE_DDL_AUTO: update
     stdin_open: true
     tty: true
+
+  app-frontend:
+    depends_on:
+      - app-tutorial
+    image: eyakhhh/tutorials-frontend:1.0.0
+    build: ./angular-15-client
+    restart: on-failure
+    ports:
+      - "8081:80"
 
 volumes:
   db:
